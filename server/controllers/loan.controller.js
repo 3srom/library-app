@@ -41,6 +41,19 @@ const list = async (req, res) => {
   }
 }
 
+// loans of one user, for the my loans page
+const listByUser = async (req, res) => {
+  try {
+    let loans = await Loan.find({ user: req.profile._id })
+      .populate('book', 'title author')
+    res.json(loans)
+  } catch (err) {
+    return res.status(400).json({
+      error: errorHandler.getErrorMessage(err)
+    })
+  }
+}
+
 const loanByID = async (req, res, next, id) => {
   try {
     let loan = await Loan.findById(id)
@@ -85,8 +98,10 @@ const returnBook = async (req, res) => {
     loan.status = 'returned'
     await loan.save()
     let book = await Book.findById(loan.book)
-    book.available = book.available + 1
-    await book.save()
+    if (book) {
+      book.available = book.available + 1
+      await book.save()
+    }
     res.json(loan)
   } catch (err) {
     return res.status(400).json({
@@ -107,4 +122,4 @@ const remove = async (req, res) => {
   }
 }
 
-export default { create, loanByID, read, list, update, returnBook, remove }
+export default { create, loanByID, read, list, listByUser, update, returnBook, remove }
