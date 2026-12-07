@@ -67,7 +67,7 @@ h1, h2, h3 {
 }
 
 .nav-link.active {
-  background: #e07a2f;
+  background: #b4560f;
 }
 
 .nav-button {
@@ -136,9 +136,9 @@ form input {
 
 .btn {
   display: inline-block;
-  background: #e07a2f;
+  background: #b4560f;
   color: #fff;
-  border: 1px solid #e07a2f;
+  border: 1px solid #b4560f;
   border-radius: 6px;
   padding: 8px 16px;
   margin: 12px 8px 0 0;
@@ -148,7 +148,7 @@ form input {
 }
 
 .btn:hover {
-  background: #c7681f;
+  background: #9a480b;
 }
 
 .btn.plain {
