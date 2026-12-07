@@ -1,25 +1,28 @@
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './components/Home'
-import Books from './src/books'
-import Signup from './user/Signup'
-import Signin from './lib/Signin'
-import Users from './user/Users'
-import Profile from './user/Profile'
-import EditProfile from './user/EditProfile'
-import NewBook from './book/NewBook'
-import EditBook from './book/EditBook'
-import MyLoans from './loan/MyLoans'
-import Loans from './loan/Loans'
-import EditLoan from './loan/EditLoan'
 import PrivateRoute from './lib/PrivateRoute'
+
+// these pages load only when the user opens them
+const Books = lazy(() => import('./src/books'))
+const Signup = lazy(() => import('./user/Signup'))
+const Signin = lazy(() => import('./lib/Signin'))
+const Users = lazy(() => import('./user/Users'))
+const Profile = lazy(() => import('./user/Profile'))
+const EditProfile = lazy(() => import('./user/EditProfile'))
+const NewBook = lazy(() => import('./book/NewBook'))
+const EditBook = lazy(() => import('./book/EditBook'))
+const MyLoans = lazy(() => import('./loan/MyLoans'))
+const Loans = lazy(() => import('./loan/Loans'))
+const EditLoan = lazy(() => import('./loan/EditLoan'))
 
 const MainRouter = () => {
   return (
     <div>
       <Layout />
       <main>
+        <Suspense fallback={<p>Loading...</p>}>
         <Routes>
           <Route exact path="/" element={<Home />} />
           <Route exact path="/books" element={<Books />} />
@@ -34,6 +37,7 @@ const MainRouter = () => {
           <Route path="/loans/edit/:loanId" element={<PrivateRoute><EditLoan /></PrivateRoute>} />
           <Route path="/loans" element={<PrivateRoute><Loans /></PrivateRoute>} />
         </Routes>
+        </Suspense>
       </main>
     </div>
   )
