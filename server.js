@@ -12,7 +12,8 @@ mongoose.connect(config.mongoUri)
   })
 
 mongoose.connection.on('error', () => {
-  throw new Error(`unable to connect to database: ${config.mongoUri}`)
+  // no address here so the password does not show in the logs
+  throw new Error('unable to connect to database')
 })
 
 app.get('/', (req, res) => {
