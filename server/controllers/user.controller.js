@@ -4,6 +4,8 @@ import errorHandler from '../helpers/dbErrorHandler.js'
 
 const create = async (req, res) => {
   const user = new User(req.body)
+  // new accounts are always members, admin is set in the database
+  user.role = 'member'
   try {
     await user.save()
     return res.status(200).json({
@@ -53,6 +55,8 @@ const read = (req, res) => {
 const update = async (req, res) => {
   try {
     let user = req.profile
+    // a user cannot change their own role
+    delete req.body.role
     user = extend(user, req.body)
     user.updated = Date.now()
     await user.save()
