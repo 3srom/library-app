@@ -31,6 +31,7 @@ export default function Home() {
         <div>
           <h1>Stacks Library</h1>
           <p>Find a book, borrow it, and bring it back. All in one place.</p>
+          <p>New: sign in to see every book you borrowed on the My Loans page.</p>
           {jwt ? (
             <p>Welcome back, {jwt.user.name}.</p>
           ) : (
